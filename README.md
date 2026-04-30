@@ -164,8 +164,3 @@ Applying this fix to the pagination logic resolves both the 500 errors and the e
 
 ---
 
-## 👤 Author
-
-Jeremy Quinton
-Cape Town, South Africa
-
