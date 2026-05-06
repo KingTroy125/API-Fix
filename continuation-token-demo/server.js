@@ -22,11 +22,13 @@ app.use((req, res, next) => {
 
 app.use(express.static('public'));
 
+// Product endpoint for pagination
 app.get("/products", (req, res) => {
   let { continuation_token, limit = 5 } = req.query;
   limit = parseInt(limit);
 
   let lastId = 0;
+  // Decode the continuation token if it exists
   if (continuation_token) {
     const state = decodeToken(continuation_token);
     if (!state) return res.status(400).json({ error: "Invalid token" });
