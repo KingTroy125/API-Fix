@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Basic Pagination</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            padding: 20px;
+        }
+
+        .item {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .token {
+            background: #f4f4f4;
+            padding: 10px;
+            word-break: break-all;
+            margin: 10px 0;
+            font-family: monospace;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Pagination Demo</h1>
+    <div id="list"></div>
+    <div class="token">Token: <span id="tokenText">None</span></div>
+    <button id="loadBtn">Load More</button>
+
+    <script>
+        // Define the token to be used for pagination 
+        let token = null;
+        const list = document.getElementById('list');
+        const tokenText = document.getElementById('tokenText');
+        const loadBtn = document.getElementById('loadBtn');
+
+        async function load() {
+            const url = token ? `/products?continuation_token=${token}` : '/products';
+            const res = await fetch(url);
+            const data = await res.json();
+
+            data.products.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'item';
+                div.textContent = `${item.id}: ${item.name}`;
+                list.appendChild(div);
+            });
+
+            token = data.continuation_token;
+            tokenText.textContent = token || 'End of list';
+            if (!token) loadBtn.style.display = 'none';
+        }
+
+        loadBtn.onclick = load;
+        load(); // Initial load
+    </script>
+</body>
+
+</html>
